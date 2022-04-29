@@ -14,3 +14,17 @@ Your `DataGenerationHandler` now should look like this:
 
 **Don't forget to replace `<mod_id>` with your mod id!**
 
+# Blocks
+1. Create a new Class in your `data` package which extends `com.github.manasmods.manascore.data.gen.BlockStateProvider`
+2. Implement the missing Method and the Constructor (your IDE should be able to generate those)
+3. Remove the `modId` param from the constructor and replace the `modId` in the `super` statement with your mod id.
+4. Register the DataGenerator in the `onGatherData` method of the `DataGenerationHandler` class using `e.getGenerator().addProvider(new ModBlockStateProvider(e));`
+
+Your `DataGenerationHandler` should now look like this:
+
+![image](https://user-images.githubusercontent.com/14293974/165998998-76e5bc5a-a6c0-4cee-a707-da28494f5050.png)
+
+Your custom `BlockStateProvider` should now look like this:
+
+![image](https://user-images.githubusercontent.com/14293974/165999076-c8bfc06a-a73a-4ac1-afcb-079ab7af2c34.png)
+
