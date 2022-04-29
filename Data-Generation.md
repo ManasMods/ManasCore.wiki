@@ -57,7 +57,7 @@ public class ModBlockStateProvider extends BlockStateProvider {
 1. Create a new Class in your `data` package which extends `com.github.manasmods.manascore.data.gen.ItemModelProvider`
 2. Implement the missing Method and the Constructor (your IDE should be able to generate those)
 3. Remove the `modId` param from the constructor and replace the `modId` in the `super` statement with your mod id.
-4. Register the DataGenerator in the `onGatherData` method of the `DataGenerationHandler` class using `e.getGenerator().addProvider(new ModBlockStateProvider(e));`
+4. Register the DataGenerator in the `onGatherData` method of the `DataGenerationHandler` class using `e.getGenerator().addProvider(new ModItemModelProvider(e));`
 
 Your `DataGenerationHandler` should now look like this:
 
@@ -73,7 +73,7 @@ To generate a json file for an Item call one of the following methods from insid
 
 And then run the `runData` gradle task.
 
-Examples:
+Example:
 
 ```java
 public class ModItemModelProvider extends ItemModelProvider {
@@ -85,6 +85,39 @@ public class ModItemModelProvider extends ItemModelProvider {
     protected void generate() {
         singleTexture(Items.DIAMOND);
         handheldSingleTexture(Items.DIAMOND_AXE);
+    }
+}
+```
+
+# Translations
+1. Create a new Class in your `data` package which extends `com.github.manasmods.manascore.data.gen.LanguageProvider`
+2. Implement the missing Method and the Constructor (your IDE should be able to generate those)
+3. Remove the `modId` param from the constructor and replace the `modId` in the `super` statement with your mod id.
+4. Register the DataGenerator in the `onGatherData` method of the `DataGenerationHandler` class using `e.getGenerator().addProvider(new ModLanguageProvider(e));`
+
+Your `DataGenerationHandler` should now look like this:
+
+![image](https://user-images.githubusercontent.com/14293974/166003385-3f66e155-137d-4058-9730-6822e6df297e.png)
+
+Your custom `LanguageProvider` should now look like this:
+
+![image](https://user-images.githubusercontent.com/14293974/166003570-498faf59-8dbd-4e47-906a-09a88632fa84.png)
+
+To generate the lang json file use the `add` method inside from inside of the `generate` method of your LanguageProvider class and then run the `runData` gradle task.
+
+Example: 
+```java
+public class ModLanguageProvider extends LanguageProvider {
+
+    public ModLanguageProvider(GatherDataEvent gatherDataEvent) {
+        super(gatherDataEvent, "<mod_id>");
+    }
+
+    @Override
+    protected void generate() {
+        add(Items.DIAMOND, "Diamond");
+        add("itemGroup.Combat", "Combat");
+        add(Blocks.AIR,"Air");
     }
 }
 ```
