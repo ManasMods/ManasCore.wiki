@@ -28,3 +28,27 @@ Your custom `BlockStateProvider` should now look like this:
 
 ![image](https://user-images.githubusercontent.com/14293974/165999076-c8bfc06a-a73a-4ac1-afcb-079ab7af2c34.png)
 
+To generate a json file for a block call one of the following methods from inside of the `generate`method of your BlockStateProvider class 
+- `defaultBlock` for Blocks with a single texture
+- `pillar` for Blocks like Logs or Pillars
+- `stairs` for Stairs
+- `slab` for Slabs
+
+Example:
+```java
+public class ModBlockStateProvider extends BlockStateProvider {
+    public ModBlockStateProvider(GatherDataEvent gatherDataEvent) {
+        super(gatherDataEvent, "<mod_id>");
+    }
+
+    @Override
+    protected void generate() {
+        defaultBlock(Blocks.OAK_PLANKS);
+        pillar(Blocks.OAK_LOG);
+        stairs(Blocks.OAK_STAIRS, Blocks.OAK_PLANKS);
+        slab(Blocks.OAK_SLAB, Blocks.OAK_PLANKS);
+    }
+}
+```
+
+And then run the `runData` gradle task.
