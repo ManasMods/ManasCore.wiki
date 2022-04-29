@@ -2,9 +2,9 @@ Welcome to the ManasCore wiki!
 
 table of contents:
  - [Getting Started](https://github.com/ManasMods/ManasCore/wiki/Getting-Started)
- - Data Generation
-   - Basic Setup
-   - Blocks
-   - Items
-   - Translations
-   - Recipes
+ - [Data Generation](https://github.com/ManasMods/ManasCore/wiki/Data-Generation)
+   - [Basic Setup](https://github.com/ManasMods/ManasCore/wiki/Data-Generation#basic-setup)
+   - [Blocks](https://github.com/ManasMods/ManasCore/wiki/Data-Generation#blocks)
+   - [Items](https://github.com/ManasMods/ManasCore/wiki/Data-Generation#items)
+   - [Translations](https://github.com/ManasMods/ManasCore/wiki/Data-Generation#translations)
+   - [Recipes](https://github.com/ManasMods/ManasCore/wiki/Data-Generation#recipes)
