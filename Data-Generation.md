@@ -28,11 +28,13 @@ Your custom `BlockStateProvider` should now look like this:
 
 ![image](https://user-images.githubusercontent.com/14293974/165999076-c8bfc06a-a73a-4ac1-afcb-079ab7af2c34.png)
 
-To generate a json file for a block call one of the following methods from inside of the `generate`method of your BlockStateProvider class 
+To generate a json file for a block call one of the following methods from inside of the `generate` method of your BlockStateProvider class 
 - `defaultBlock` for Blocks with a single texture
 - `pillar` for Blocks like Logs or Pillars
 - `stairs` for Stairs
 - `slab` for Slabs
+
+And then run the `runData` gradle task.
 
 Example:
 ```java
@@ -51,4 +53,38 @@ public class ModBlockStateProvider extends BlockStateProvider {
 }
 ```
 
+# Items
+1. Create a new Class in your `data` package which extends `com.github.manasmods.manascore.data.gen.ItemModelProvider`
+2. Implement the missing Method and the Constructor (your IDE should be able to generate those)
+3. Remove the `modId` param from the constructor and replace the `modId` in the `super` statement with your mod id.
+4. Register the DataGenerator in the `onGatherData` method of the `DataGenerationHandler` class using `e.getGenerator().addProvider(new ModBlockStateProvider(e));`
+
+Your `DataGenerationHandler` should now look like this:
+
+![image](https://user-images.githubusercontent.com/14293974/166000920-4c6850ae-c981-47fe-9a52-b3171d1d2502.png)
+
+Your custom `ItemModelProvider` should now look like this:
+
+![image](https://user-images.githubusercontent.com/14293974/166001081-a1665067-9f50-49a3-a6c9-64f42c7c5b80.png)
+
+To generate a json file for an Item call one of the following methods from inside of the `generate` method of your ItemModelProvider class 
+- `singleTexture` for items like Diamonds
+- `handheldSingleTexture` for handheld items like Sword or Pickaxes
+
 And then run the `runData` gradle task.
+
+Examples:
+
+```java
+public class ModItemModelProvider extends ItemModelProvider {
+    public ModItemModelProvider(GatherDataEvent gatherDataEvent) {
+        super(gatherDataEvent, "<mod_id>");
+    }
+
+    @Override
+    protected void generate() {
+        singleTexture(Items.DIAMOND);
+        handheldSingleTexture(Items.DIAMOND_AXE);
+    }
+}
+```
