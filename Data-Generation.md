@@ -36,7 +36,7 @@ To generate a json file for a block call one of the following methods from insid
 
 And then run the `runData` gradle task.
 
-Example:
+## Example
 ```java
 public class ModBlockStateProvider extends BlockStateProvider {
     public ModBlockStateProvider(GatherDataEvent gatherDataEvent) {
@@ -73,7 +73,7 @@ To generate a json file for an Item call one of the following methods from insid
 
 And then run the `runData` gradle task.
 
-Example:
+## Example
 
 ```java
 public class ModItemModelProvider extends ItemModelProvider {
@@ -105,7 +105,7 @@ Your custom `LanguageProvider` should now look like this:
 
 To generate the lang json file use the `add` method from inside of the `generate` method of your LanguageProvider class and then run the `runData` gradle task.
 
-Example: 
+## Example 
 ```java
 public class ModLanguageProvider extends LanguageProvider {
 
@@ -137,7 +137,7 @@ Your custom `RecipeProvider` should now look like this:
 
 To generate the recipe json file use one of the countless methods from inside of the `generate` method of your LanguageProvider class and then run the `runData` gradle task.
 
-Example:
+## Example
 
 ```java
 public class ModRecipeProvider extends RecipeProvider {
