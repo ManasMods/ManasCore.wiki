@@ -103,7 +103,7 @@ Your custom `LanguageProvider` should now look like this:
 
 ![image](https://user-images.githubusercontent.com/14293974/166003570-498faf59-8dbd-4e47-906a-09a88632fa84.png)
 
-To generate the lang json file use the `add` method inside from inside of the `generate` method of your LanguageProvider class and then run the `runData` gradle task.
+To generate the lang json file use the `add` method from inside of the `generate` method of your LanguageProvider class and then run the `runData` gradle task.
 
 Example: 
 ```java
@@ -118,6 +118,37 @@ public class ModLanguageProvider extends LanguageProvider {
         add(Items.DIAMOND, "Diamond");
         add("itemGroup.Combat", "Combat");
         add(Blocks.AIR,"Air");
+    }
+}
+```
+
+# Recipes
+1. Create a new Class in your `data` package which extends `com.github.manasmods.manascore.data.gen.RecipeProvider`
+2. Implement the missing Method and the Constructor (your IDE should be able to generate those)
+3. Register the DataGenerator in the `onGatherData` method of the `DataGenerationHandler` class using `e.getGenerator().addProvider(new ModRecipeProvider(e));`
+
+Your `DataGenerationHandler` should now look like this:
+
+![image](https://user-images.githubusercontent.com/14293974/166007084-ea8acf24-f39f-4d79-92fc-122d76dc3a15.png)
+
+Your custom `RecipeProvider` should now look like this:
+
+![image](https://user-images.githubusercontent.com/14293974/166008133-57c485d3-c5be-420d-af09-d05ece72dad3.png)
+
+To generate the recipe json file use one of the countless methods from inside of the `generate` method of your LanguageProvider class and then run the `runData` gradle task.
+
+Example:
+
+```java
+public class ModRecipeProvider extends RecipeProvider {
+
+    public ModRecipeProvider(GatherDataEvent gatherDataEvent) {
+        super(gatherDataEvent);
+    }
+
+    @Override
+    protected void generate(Consumer<FinishedRecipe> pFinishedRecipeConsumer) {
+        allSmeltingRecipes(pFinishedRecipeConsumer, Ingredient.of(Items.BEEF), Items.COOKED_BEEF, 0.35F, 200,600,100);
     }
 }
 ```
