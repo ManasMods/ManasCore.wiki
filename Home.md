@@ -2,6 +2,8 @@ Welcome to the ManasCore wiki!
 
 table of contents:
  - [Getting Started](https://github.com/ManasMods/ManasCore/wiki/Getting-Started)
+   - [with CurseMaven](https://github.com/ManasMods/ManasCore/wiki/Getting-Started#basic-setup-with-cursemaven)
+   - [with local Dependency](https://github.com/ManasMods/ManasCore/wiki/Getting-Started#basic-setup-with-a-local-dependency)
  - [Data Generation](https://github.com/ManasMods/ManasCore/wiki/Data-Generation)
    - [Basic Setup](https://github.com/ManasMods/ManasCore/wiki/Data-Generation#basic-setup)
    - [Blocks](https://github.com/ManasMods/ManasCore/wiki/Data-Generation#blocks)
