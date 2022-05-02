@@ -33,6 +33,7 @@ To generate a json file for a block call one of the following methods from insid
 - `pillar` for Blocks like Logs or Pillars
 - `stairs` for Stairs
 - `slab` for Slabs
+- `nonRotatablePillar` for Blocks only the default blockstate and a texture like Pillars (different top/bottom and side textures)
 
 And then run the `runData` gradle task.
 
@@ -49,6 +50,7 @@ public class ModBlockStateProvider extends BlockStateProvider {
         pillar(Blocks.OAK_LOG);
         stairs(Blocks.OAK_STAIRS, Blocks.OAK_PLANKS);
         slab(Blocks.OAK_SLAB, Blocks.OAK_PLANKS);
+        nonRotatablePillar(CustomBlocks.FAKE_OAK_LOG, mcLoc("block/oak_log_top"), mcLoc("block/oak_log"));
     }
 }
 ```
