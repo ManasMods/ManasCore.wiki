@@ -10,3 +10,4 @@ table of contents:
    - [Items](https://github.com/ManasMods/ManasCore/wiki/Data-Generation#items)
    - [Translations](https://github.com/ManasMods/ManasCore/wiki/Data-Generation#translations)
    - [Recipes](https://github.com/ManasMods/ManasCore/wiki/Data-Generation#recipes)
+   - [Tags](https://github.com/ManasMods/ManasCore/wiki/Data-Generation#tags)
