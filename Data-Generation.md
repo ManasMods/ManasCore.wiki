@@ -154,3 +154,67 @@ public class ModRecipeProvider extends RecipeProvider {
     }
 }
 ```
+
+# Tags
+1. Create a new Class in your `data` package which extends `com.github.manasmods.manascore.data.gen.BlockTagProvider`
+2. Implement the missing Method and the Constructor (your IDE should be able to generate those)
+3. Remove the `modId` param from the constructor and replace the `modId` in the `super` statement with your mod id.
+4. Create a new Class in your `data` package which extends `com.github.manasmods.manascore.data.gen.ItemTagProvider`
+5. Implement the missing Method and the Constructor (your IDE should be able to generate those)
+6. Remove the `modId` param from the constructor and replace the `modId` in the `super` statement with your mod id.
+7. Create a new instance of your BlockTagProvider and store it in a local variable inside of the `onGatherData` method of the `DataGenerationHandler` class
+8. Register the BlockTagProvider in the `onGatherData` method of the `DataGenerationHandler` class using `event.getGenerator().addProvider(modBlockTagProvider)`
+9. Register the ItemTagProvider in the `onGatherData` method of the `DataGenerationHandler` class using  `event.getGenerator().addProvider(new ModItemTagProvider(e, blockTagProvider));`
+
+Your `DataGenerationHandler` should now look like this:
+
+![image](https://user-images.githubusercontent.com/14293974/166441346-1e24f345-0706-469c-90a6-81164a0da26e.png)
+
+Your custom `BlockTagProvider` should now look like this:
+
+![image](https://user-images.githubusercontent.com/14293974/166441518-a38e3a19-14b4-41bd-80e1-0fc73ff8403f.png)
+
+Your custom `ItemTagProvider` should now look like this:
+
+![image](https://user-images.githubusercontent.com/14293974/166441556-6fc9153f-5e74-4a2e-92eb-bc21b5ec3596.png)
+
+To generate the tag files use the `tag` or `copy` methods from inside of the `generate` method of your BlockTagProvider / ItemTagProvider class and then run the `runData` gradle task.
+
+## Item Example
+```java
+public class ModItemTagProvider extends ItemTagProvider {
+    public ModItemTagProvider(GatherDataEvent gatherDataEvent, BlockTagProvider blockTagProvider) {
+        super(gatherDataEvent, "<mod_id>", blockTagProvider);
+    }
+
+    @Override
+    protected void generate() {
+        tag(ItemTags.FISHES).add(Items.TROPICAL_FISH);
+    }
+}
+```
+
+## Block Example
+```java
+public class ModBlockTagProvider extends BlockTagProvider {
+    public ModBlockTagProvider(GatherDataEvent gatherDataEvent) {
+        super(gatherDataEvent, "<mod_id>");
+    }
+
+    @Override
+    protected void generate() {
+        tag(BlockTags.LOGS).add(Blocks.OAK_LOG, Blocks.BIRCH_LOG);
+    }
+}
+
+public class ModItemTagProvider extends ItemTagProvider {
+    public ModItemTagProvider(GatherDataEvent gatherDataEvent, BlockTagProvider blockTagProvider) {
+        super(gatherDataEvent, "<mod_id>", blockTagProvider);
+    }
+
+    @Override
+    protected void generate() {
+        copy(BlockTags.LOGS, ItemTags.LOGS);
+    }
+}
+```
