@@ -14,6 +14,35 @@ Your `DataGenerationHandler` now should look like this:
 
 **Don't forget to replace `<mod_id>` with your mod id!**
 
+We need add ManasCore to the runData task of your mod. This can be done by adding `'--existing-mod', "manascore"` to the run config args in your `build.grade`
+```gradle
+minecraft {
+    //...
+    runs {
+        //Other run configs
+
+        data {
+            workingDirectory project.file('run')
+
+
+            property 'forge.logging.markers', 'REGISTRIES'
+
+            property 'forge.logging.console.level', 'debug'
+
+            // Specify the modid for data generation, where to output the resulting resource, and where to look for existing resources.
+            args '--mod', "${modId}", '--all', '--output', file('src/generated/resources/'), '--existing', file('src/main/resources/'),'--existing-mod', "manascore"
+
+            mods {
+                <mod_id> {
+                    source sourceSets.main
+                }
+            }
+        }
+        //Other run configs
+    }
+}
+```
+
 # Blocks
 1. Create a new Class in your `data` package which extends `com.github.manasmods.manascore.data.gen.BlockStateProvider`
 2. Implement the missing Method and the Constructor (your IDE should be able to generate those)
