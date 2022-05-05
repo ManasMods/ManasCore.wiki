@@ -11,3 +11,7 @@ table of contents:
    - [Translations](https://github.com/ManasMods/ManasCore/wiki/Data-Generation#translations)
    - [Recipes](https://github.com/ManasMods/ManasCore/wiki/Data-Generation#recipes)
    - [Tags](https://github.com/ManasMods/ManasCore/wiki/Data-Generation#tags)
+ - [Biome Utilities](https://github.com/ManasMods/ManasCore/wiki/Biome-Utilities)
+   - [BiomeGenerationSettingsHelper](https://github.com/ManasMods/ManasCore/wiki/Biome-Utilities#biomegenerationsettingshelper) 
+   - [MobSpawnHelper](https://github.com/ManasMods/ManasCore/wiki/Biome-Utilities#mobspawnhelper) 
+   - [BiomeBuilder](https://github.com/ManasMods/ManasCore/wiki/Biome-Utilities#biomebuilder) 
