@@ -80,10 +80,14 @@ public class ModBlockStateProvider extends BlockStateProvider {
         stairs(Blocks.OAK_STAIRS, Blocks.OAK_PLANKS);
         slab(Blocks.OAK_SLAB, Blocks.OAK_PLANKS);
         nonRotatablePillar(CustomBlocks.FAKE_OAK_LOG, mcLoc("block/oak_log_top"), mcLoc("block/oak_log"));
+        //Stairs with overlay
         stairs(CustomBlocks.GRASS_BLOCK_STAIRS, mcLoc("block/grass_block_top"), mcLoc("block/dirt"), mcLoc("block/grass_block_side"), mcLoc("block/grass_block_side_overlay"));
+        //Slab with overlay
         slab(CustomBlocks.GRASS_BLOCK_SLAB, Blocks.GRASS_BLOCK, mcLoc("block/grass_block_top"), mcLoc("block/dirt"), mcLoc("block/grass_block_side"), mcLoc("block/grass_block_side_overlay"));
-        slab(CustomBlocks.OAK_LOG_SLAB, Blocks.OAK_LOG, mcLoc("block/oak_log_top"), mcLoc("block/oak_log"));
-        stairs(CustomBlocks.OAK_LOG_STAIRS, mcLoc("block/oak_log_top"), mcLoc("block/oak_log"));
+        //Slab with different top and side textures
+        slab(CustomBlocks.OAK_LOG_SLAB, Blocks.OAK_LOG, mcLoc("block/oak_log"), mcLoc("block/oak_log_top"));
+        //Stairs with different top and side textures
+        stairs(CustomBlocks.OAK_LOG_STAIRS, mcLoc("block/oak_log"), mcLoc("block/oak_log_top"));
     }
 }
 ```
