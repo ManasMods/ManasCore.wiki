@@ -1,4 +1,5 @@
 # Basic Setup
+
 1. Create a new package with the name `data`.
 2. Create a new Class called `DataGenerationHandler` inside of the `data` package
 3. Add a `@Mod.EventBusSubscriber(bus = Mod.EventBusSubscriber.Bus.MOD,modid = "<mod_id>")` Annotation on top of the class
@@ -15,6 +16,7 @@ Your `DataGenerationHandler` now should look like this:
 **Don't forget to replace `<mod_id>` with your mod id!**
 
 We need add ManasCore to the runData task of your mod. This can be done by adding `'--existing-mod', "manascore"` to the run config args in your `build.grade`
+
 ```gradle
 minecraft {
     //...
@@ -44,6 +46,7 @@ minecraft {
 ```
 
 # Blocks
+
 1. Create a new Class in your `data` package which extends `com.github.manasmods.manascore.data.gen.BlockStateProvider`
 2. Implement the missing Method and the Constructor (your IDE should be able to generate those)
 3. Remove the `modId` param from the constructor and replace the `modId` in the `super` statement with your mod id.
@@ -57,7 +60,8 @@ Your custom `BlockStateProvider` should now look like this:
 
 ![image](https://user-images.githubusercontent.com/14293974/165999076-c8bfc06a-a73a-4ac1-afcb-079ab7af2c34.png)
 
-To generate a json file for a block call one of the following methods from inside of the `generate` method of your BlockStateProvider class 
+To generate a json file for a block call one of the following methods from inside of the `generate` method of your BlockStateProvider class
+
 - `defaultBlock` for Blocks with a single texture
 - `pillar` for Blocks like Logs or Pillars
 - `stairs` for Stairs
@@ -67,6 +71,7 @@ To generate a json file for a block call one of the following methods from insid
 And then run the `runData` gradle task.
 
 ## Example
+
 ```java
 public class ModBlockStateProvider extends BlockStateProvider {
     public ModBlockStateProvider(GatherDataEvent gatherDataEvent) {
@@ -93,6 +98,7 @@ public class ModBlockStateProvider extends BlockStateProvider {
 ```
 
 # Items
+
 1. Create a new Class in your `data` package which extends `com.github.manasmods.manascore.data.gen.ItemModelProvider`
 2. Implement the missing Method and the Constructor (your IDE should be able to generate those)
 3. Remove the `modId` param from the constructor and replace the `modId` in the `super` statement with your mod id.
@@ -106,7 +112,8 @@ Your custom `ItemModelProvider` should now look like this:
 
 ![image](https://user-images.githubusercontent.com/14293974/166001081-a1665067-9f50-49a3-a6c9-64f42c7c5b80.png)
 
-To generate a json file for an Item call one of the following methods from inside of the `generate` method of your ItemModelProvider class 
+To generate a json file for an Item call one of the following methods from inside of the `generate` method of your ItemModelProvider class
+
 - `singleTexture` for items like Diamonds
 - `handheldSingleTexture` for handheld items like Sword or Pickaxes
 
@@ -129,6 +136,7 @@ public class ModItemModelProvider extends ItemModelProvider {
 ```
 
 # Translations
+
 1. Create a new Class in your `data` package which extends `com.github.manasmods.manascore.data.gen.LanguageProvider`
 2. Implement the missing Method and the Constructor (your IDE should be able to generate those)
 3. Remove the `modId` param from the constructor and replace the `modId` in the `super` statement with your mod id.
@@ -144,7 +152,8 @@ Your custom `LanguageProvider` should now look like this:
 
 To generate the lang json file use the `add` method from inside of the `generate` method of your LanguageProvider class and then run the `runData` gradle task.
 
-## Example 
+## Example
+
 ```java
 public class ModLanguageProvider extends LanguageProvider {
 
@@ -156,12 +165,13 @@ public class ModLanguageProvider extends LanguageProvider {
     protected void generate() {
         add(Items.DIAMOND, "Diamond");
         add("itemGroup.Combat", "Combat");
-        add(Blocks.AIR,"Air");
+        add(Blocks.AIR, "Air");
     }
 }
 ```
 
 # Recipes
+
 1. Create a new Class in your `data` package which extends `com.github.manasmods.manascore.data.gen.RecipeProvider`
 2. Implement the missing Method and the Constructor (your IDE should be able to generate those)
 3. Register the DataGenerator in the `onGatherData` method of the `DataGenerationHandler` class using `e.getGenerator().addProvider(new ModRecipeProvider(e));`
@@ -187,12 +197,25 @@ public class ModRecipeProvider extends RecipeProvider {
 
     @Override
     protected void generate(Consumer<FinishedRecipe> pFinishedRecipeConsumer) {
-        allSmeltingRecipes(pFinishedRecipeConsumer, Ingredient.of(Items.BEEF), Items.COOKED_BEEF, 0.35F, 200,600,100);
+        allSmeltingRecipes(pFinishedRecipeConsumer, Ingredient.of(Items.BEEF), Items.COOKED_BEEF, 0.35F, 200, 600, 100);
+        //Slab Examples
+        slab(pFinishedRecipeConsumer, Blocks.QUARTZ_SLAB, Blocks.CHISELED_QUARTZ_BLOCK, Blocks.QUARTZ_BLOCK, Blocks.QUARTZ_PILLAR);
+        slab(pFinishedRecipeConsumer, Blocks.OAK_SLAB, Blocks.OAK_PLANKS);
+        slab(pFinishedRecipeConsumer, Blocks.QUARTZ_SLAB, Tags.Items.STORAGE_BLOCKS_QUARTZ);
+        //Stairs Examples (8 stairs per craft)
+        stairs(pFinishedRecipeConsumer, Blocks.QUARTZ_STAIRS, Blocks.CHISELED_QUARTZ_BLOCK, Blocks.QUARTZ_BLOCK, Blocks.QUARTZ_PILLAR);
+        stairs(pFinishedRecipeConsumer, Blocks.OAK_STAIRS, Blocks.OAK_PLANKS);
+        stairs(pFinishedRecipeConsumer, Blocks.QUARTZ_STAIRS, Tags.Items.STORAGE_BLOCKS_QUARTZ);
+        //Stairs Examples (4 stairs per craft)
+        stairs(pFinishedRecipeConsumer, false, Blocks.QUARTZ_STAIRS, Blocks.CHISELED_QUARTZ_BLOCK, Blocks.QUARTZ_BLOCK, Blocks.QUARTZ_PILLAR);
+        stairs(pFinishedRecipeConsumer, false, Blocks.OAK_STAIRS, Blocks.OAK_PLANKS);
+        stairs(pFinishedRecipeConsumer, false, Blocks.QUARTZ_STAIRS, Tags.Items.STORAGE_BLOCKS_QUARTZ);
     }
 }
 ```
 
 # Tags
+
 1. Create a new Class in your `data` package which extends `com.github.manasmods.manascore.data.gen.BlockTagProvider`
 2. Implement the missing Method and the Constructor (your IDE should be able to generate those)
 3. Remove the `modId` param from the constructor and replace the `modId` in the `super` statement with your mod id.
@@ -218,6 +241,7 @@ Your custom `ItemTagProvider` should now look like this:
 To generate the tag files use the `tag` or `copy` methods from inside of the `generate` method of your BlockTagProvider / ItemTagProvider class and then run the `runData` gradle task.
 
 ## Item Example
+
 ```java
 public class ModItemTagProvider extends ItemTagProvider {
     public ModItemTagProvider(GatherDataEvent gatherDataEvent, BlockTagProvider blockTagProvider) {
@@ -232,6 +256,7 @@ public class ModItemTagProvider extends ItemTagProvider {
 ```
 
 ## Block Example
+
 ```java
 public class ModBlockTagProvider extends BlockTagProvider {
     public ModBlockTagProvider(GatherDataEvent gatherDataEvent) {
