@@ -266,6 +266,10 @@ public class ModBlockTagProvider extends BlockTagProvider {
     @Override
     protected void generate() {
         tag(BlockTags.LOGS).add(Blocks.OAK_LOG, Blocks.BIRCH_LOG);
+        mineableWithAxe(Blocks.OAK_LOG); //Special Tas which doesn't need to be applied on the Item
+        mineableWithPickaxe(Blocks.STONE); //Special Tas which doesn't need to be applied on the Item
+        mineableWithShovel(Blocks.DIRT); //Special Tas which doesn't need to be applied on the Item
+        mineableWithHoe(Blocks.POTATOES); //Special Tas which doesn't need to be applied on the Item
     }
 }
 
