@@ -96,7 +96,7 @@ public class ModBlockStateProvider extends BlockStateProvider {
         //Slab with top texture on bottom part
         sidedSlab(CustomBlocks.PODZOL_SLAB, Blocks.PODZOL, mcLoc("block/podzol_top"), mcLoc("block/dirt"), mcLoc("block/podzol_side"));
         //Stairs with top texture on bottom part
-        sidedStairs(Unordinary_BasicsBlocks.PODZOL_STAIRS, mcLoc("block/podzol_top"), mcLoc("block/dirt"), mcLoc("block/podzol_side"));
+        sidedStairs(CustomBlocks.PODZOL_STAIRS, mcLoc("block/podzol_top"), mcLoc("block/dirt"), mcLoc("block/podzol_side"));
     }
 }
 ```
