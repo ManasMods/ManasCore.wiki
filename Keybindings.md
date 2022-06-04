@@ -12,7 +12,7 @@ public class ExampleModKeybindings {
     //Example Category (translation key for this is manascore.category.example)
     private static final KeybindingCategory EXAMPLE_CATEGORY = KeybindingCategory.of("example");
     //Example Keybinding
-    private static final ManasKeybinding EXAMPLE_KEYBINDING = new ManasKeybinding("example_mod.keybinding.example", InputConstants.KEY_NUMPAD0, EXAMPLE_CATEGORY, () -> {
+    public static final ManasKeybinding EXAMPLE_KEYBINDING = new ManasKeybinding("example_mod.keybinding.example", InputConstants.KEY_NUMPAD0, EXAMPLE_CATEGORY, () -> {
         System.out.println("Example Keybinding!");
     });
 }
