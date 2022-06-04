@@ -15,3 +15,4 @@ table of contents:
    - [BiomeGenerationSettingsHelper](https://github.com/ManasMods/ManasCore/wiki/Biome-Utilities#biomegenerationsettingshelper) 
    - [MobSpawnHelper](https://github.com/ManasMods/ManasCore/wiki/Biome-Utilities#mobspawnhelper) 
    - [BiomeBuilder](https://github.com/ManasMods/ManasCore/wiki/Biome-Utilities#biomebuilder) 
+ - [Keybindings](https://github.com/ManasMods/ManasCore/wiki/Keybindings)
