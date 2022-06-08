@@ -214,6 +214,10 @@ public class ModRecipeProvider extends RecipeProvider {
         stairs(pFinishedRecipeConsumer, false, Blocks.QUARTZ_STAIRS, Blocks.CHISELED_QUARTZ_BLOCK, Blocks.QUARTZ_BLOCK, Blocks.QUARTZ_PILLAR);
         stairs(pFinishedRecipeConsumer, false, Blocks.OAK_STAIRS, Blocks.OAK_PLANKS);
         stairs(pFinishedRecipeConsumer, false, Blocks.QUARTZ_STAIRS, Tags.Items.STORAGE_BLOCKS_QUARTZ);
+        //Stairs to Blocks
+        stairsToBlock(pFinishedRecipeConsumer, Blocks.QUARTZ_STAIRS, Blocks.QUARTZ_BLOCK);
+        //Slabs to Blocks
+        slabsToBlock(pFinishedRecipeConsumer, Blocks.QUARTZ_SLAB, Blocks.QUARTZ_BLOCK);
     }
 }
 ```
